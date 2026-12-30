@@ -1,0 +1,6 @@
+{
+  "name": "Promptiva",
+  "description": "Universal AI prompt-generation platform. One Idea. Every AI. Perfect Prompt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
