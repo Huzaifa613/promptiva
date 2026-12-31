@@ -20,6 +20,8 @@ import { useToast } from '../../context/ToastContext';
 import { PromptStorageService } from '../../services/PromptStorageService';
 import { TemplateService } from '../../services/TemplateService';
 import { Prompt, PromptTemplate } from '../../types';
+import { AdsterraBanner, AdsterraResponsiveLeaderboard } from '../ads/AdsterraBanner';
+import { AdsterraSmartlink } from '../ads/AdsterraSmartlink';
 
 interface DashboardOverviewProps {
   onNavigate: (view: string, data?: any) => void;
@@ -100,6 +102,9 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           <Sparkles className="w-64 h-64 -rotate-12" />
         </div>
       </div>
+
+      {/* Responsive Leaderboard: 728x90 desktop, 320x50 mobile */}
+      <AdsterraResponsiveLeaderboard />
 
       {/* Statistics Cards Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
@@ -317,6 +322,17 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             ))}
           </div>
         )}
+      </div>
+
+      {/* Sponsored Section */}
+      <div className="pt-4 border-t border-neutral-200/70 dark:border-neutral-800/80">
+        <p className="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500 mb-4 select-none">
+          Sponsored Partners
+        </p>
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-6">
+          <AdsterraBanner size="300x250" />
+          <AdsterraSmartlink variant="card" />
+        </div>
       </div>
     </div>
   );

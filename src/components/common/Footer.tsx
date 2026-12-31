@@ -1,5 +1,6 @@
 import React from 'react';
 import { Sparkles, Github, Twitter, Linkedin, Heart } from 'lucide-react';
+import { AdsterraSmartlink } from '../ads/AdsterraSmartlink';
 
 interface FooterProps {
   onNavigate?: (view: string) => void;
@@ -117,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </a>
               </li>
               <li>
-                <span className="text-neutral-500 cursor-not-allowed">API Docs (Phase 2)</span>
+                <AdsterraSmartlink variant="link" />
               </li>
             </ul>
           </div>

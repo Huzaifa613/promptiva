@@ -11,6 +11,8 @@ import { ProjectsPage } from '../pages/ProjectsPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { GlobalSearchModal } from '../common/GlobalSearchModal';
 import { Prompt, PromptTemplate } from '../../types';
+import { AdsterraBanner } from '../ads/AdsterraBanner';
+import { AdsterraNativeBanner } from '../ads/AdsterraNativeBanner';
 
 interface DashboardLayoutProps {
   onBackToLanding?: () => void;
@@ -71,14 +73,15 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ onBackToLandin
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-screen">
+      <div className="flex-1 flex flex-col min-w-0 min-h-screen lg:pl-64">
         <Topbar
           onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
           onOpenSearch={() => setIsSearchOpen(true)}
           onNavigate={(view) => setActiveView(view)}
         />
 
-        <main className="flex-1 overflow-y-auto">
+        <div className="flex-1 flex min-w-0">
+          <main className="flex-1 min-w-0 overflow-y-auto">
           {activeView === 'overview' && (
             <DashboardOverview
               onNavigate={(view) => setActiveView(view)}
@@ -137,7 +140,26 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ onBackToLandin
           )}
 
           {activeView === 'settings' && <SettingsPage />}
+
+          {/* Shared Dashboard Footer Ad Units */}
+          <div className="py-8 space-y-6 border-t border-neutral-200/60 dark:border-neutral-800/60 mt-8">
+            <div className="hidden sm:flex justify-center px-4">
+              <AdsterraBanner size="468x60" />
+            </div>
+            <AdsterraNativeBanner />
+          </div>
         </main>
+
+        {/* Right Skyscraper Rail (160x600) on wide desktop screens */}
+        <aside
+          aria-label="Advertisement rail"
+          className="hidden 2xl:flex flex-col items-center w-[192px] shrink-0 px-3 py-6 border-l border-neutral-200/60 dark:border-neutral-800/60"
+        >
+          <div className="sticky top-24">
+            <AdsterraBanner size="160x600" />
+          </div>
+        </aside>
+        </div>
       </div>
 
       {/* Global Cmd+K Search Modal */}

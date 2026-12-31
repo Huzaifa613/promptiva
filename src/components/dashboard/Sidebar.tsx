@@ -16,6 +16,8 @@ import {
   Home,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { AdsterraBanner } from '../ads/AdsterraBanner';
+import { AdsterraSmartlink } from '../ads/AdsterraSmartlink';
 
 interface SidebarProps {
   currentView?: string;
@@ -73,7 +75,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Sidebar Container */}
       <aside
         id="app-sidebar"
-        className={`fixed top-0 bottom-0 left-0 z-40 w-64 bg-white dark:bg-neutral-900 border-r border-neutral-200 dark:border-neutral-800 flex flex-col justify-between transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-40 w-64 bg-white dark:bg-neutral-900 border-r border-neutral-200 dark:border-neutral-800 flex flex-col justify-between overflow-y-auto transition-transform duration-200 lg:translate-x-0 ${
           isMobileVisible ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -158,6 +160,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <span>Landing Page</span>
             </button>
           </nav>
+        </div>
+
+        {/* Sponsored Sidebar Area */}
+        <div className="p-3 pt-4 mt-2 border-t border-neutral-100 dark:border-neutral-800/80 space-y-3">
+          <AdsterraSmartlink variant="compact" />
+          <div className="hidden lg:flex justify-center">
+            <AdsterraBanner size="160x300" />
+          </div>
         </div>
       </aside>
     </>
